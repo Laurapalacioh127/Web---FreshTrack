@@ -72,6 +72,7 @@ export class RecipesService {
           author,
           title: dto.title,
           prepTimeMins: dto.prepTimeMins,
+          steps: dto.steps ?? null, // NUEVO: si no mandan pasos guarda null
           moderationStatus: 'pending',
         }),
       );
@@ -119,6 +120,8 @@ export class RecipesService {
       this.recipesRulesService.validatePending(recipe);
 
       recipe.moderationStatus = dto.moderationStatus;
+      // NUEVO: guarda las sugerencias del admin (trim quita espacios, si queda vacío guarda null)
+      recipe.adminFeedback = dto.feedback?.trim() || null;
 
       await repository.save(recipe);
 
@@ -145,4 +148,28 @@ export class RecipesService {
       },
     });
   }
+
+  // NUEVO: cola del admin, recetas esperando revisión
+  findPending(): Promise<RecipeEntity[]> {
+    return this.recipesRepository.find({
+      where: { moderationStatus: 'pending' },
+      relations: { author: true, ingredients: { masterProduct: true } },
+      order: { id: 'ASC' },
+    });
+  }
+
+  // NUEVO: recetas de la usuaria con su estado y las sugerencias del admin
+  findMine(authorId: number): Promise<RecipeEntity[]> {
+    return this.recipesRepository.find({
+      where: { author: { id: authorId } },
+      relations: { ingredients: { masterProduct: true } },
+      order: { id: 'DESC' },
+    });
+  }
 }
+
+//steps: dto.steps ?? null → guarda los pasos que escribió la autora, o null si no escribió
+//adminFeedback: aquí queda lo que el admin le sugiere al aprobar o rechazar
+//findPending: solo las pending, con autora e ingredientes. Es la cola del admin
+//findMine: solo las recetas de esa usuaria (where author: { id }). Es "Mis recetas"
+//relations: sin esto TypeORM no trae la autora ni los ingredientes

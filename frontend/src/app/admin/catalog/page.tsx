@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useProducts } from '@/providers/ProductsProvider';
 import { useSearchFilter } from '@/hooks/useSearchFilter';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
@@ -8,11 +8,11 @@ import { SearchBox } from '@/components/SearchBox/SearchBox';
 import { CategoryChips } from '@/components/CategoryChips/CategoryChips';
 import { ProductRow } from '@/components/ProductRow/ProductRow';
 import { NewProductModal } from '@/components/NewProductModal/NewProductModal';
-import { PendingIntegrationNotice } from '@/components/PendingIntegrationNotice/PendingIntegrationNotice';
 
 const AdminCatalogPage = () => {
   const { products, error } = useProducts();
   const [modalOpen, setModalOpen] = useState(false);
+    const closeModal = useCallback(() => setModalOpen(false), []);
   const { search, setSearch, category, setCategory, chips, visible } = useSearchFilter(products, {
     getText: (product) => product.name,
     getCategory: (product) => product.category,
@@ -23,12 +23,20 @@ const AdminCatalogPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
+            <PageHeader
         eyebrow="DATOS MAESTROS"
         title="Catálogo maestro"
         subtitle="Productos base que usan el inventario y las recetas."
+        action={
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-glow-brand transition hover:-translate-y-0.5"
+          >
+            + Nuevo producto
+          </button>
+        }
       />
-      <PendingIntegrationNotice message="La lista viene del backend (GET /api/catalog). Crear y editar productos todavía no está conectado: es parte del plan para la entrega final." />
 
       <div className="flex flex-wrap items-center gap-4">
         <div className="w-64">
@@ -60,7 +68,7 @@ const AdminCatalogPage = () => {
         </div>
       )}
 
-      {modalOpen && <NewProductModal onClose={() => setModalOpen(false)} />}
+            {modalOpen && <NewProductModal onClose={closeModal} />}
     </div>
   );
 };

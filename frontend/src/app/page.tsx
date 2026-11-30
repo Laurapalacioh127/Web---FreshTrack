@@ -11,7 +11,7 @@ const steps = [
     emoji: '📦',
     label: 'SABER',
     title: 'Sabe qué tienes en casa',
-    description: 'Escanea o registra tus alimentos y mira todo tu inventario en un solo lugar.',
+        description: 'Registra tus alimentos y mira todo tu inventario en un solo lugar.',
     tone: 'blue' as const,
   },
   {

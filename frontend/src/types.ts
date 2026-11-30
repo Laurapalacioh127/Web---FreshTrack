@@ -41,14 +41,17 @@ export interface Recipe {
   title: string;
   author: string;
   minutes: number;
-  difficulty: string;
-  servings: number;
   ingredientsAvailable: number;
   ingredientsTotal: number;
   status: RecipeStatus;
+  feedback: string | null;
   ingredients: string[];
   steps: string[];
 }
+
+//feedback: las sugerencias que dejó el admin (null si no dejó nada)
+//ingredientsAvailable / ingredientsTotal: cuántos ingredientes de la receta ya tienes en tu inventario
+//se quitaron difficulty y servings porque la base de datos no los guarda
 
 export type DonationStatus = 'pending' | 'accepted' | 'rejected';
 

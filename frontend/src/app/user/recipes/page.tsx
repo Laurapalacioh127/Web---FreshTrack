@@ -5,15 +5,21 @@ import { useRecipes } from '@/providers/RecipesProvider';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { FeaturedRecipe } from '@/components/FeaturedRecipe/FeaturedRecipe';
 import { RecipeCard } from '@/components/RecipeCard/RecipeCard';
-import { PendingIntegrationNotice } from '@/components/PendingIntegrationNotice/PendingIntegrationNotice';
 
 const RecipesPage = () => {
   const { recipes, loading, error } = useRecipes();
 
   if (loading) return <p>Cargando recetas…</p>;
-  if (error) return <p className="text-red-600">{error}</p>;
+  if (error) return <p role="alert" className="text-red-600">{error}</p>;
 
-  const approved = recipes.filter((recipe) => recipe.status === 'approved');
+  // Primero las que más ingredientes tienen disponibles en el inventario
+  const approved = recipes
+    .filter((recipe) => recipe.status === 'approved')
+    .sort(
+      (a, b) =>
+        b.ingredientsAvailable / Math.max(b.ingredientsTotal, 1) -
+        a.ingredientsAvailable / Math.max(a.ingredientsTotal, 1)
+    );
   const [featured] = approved;
 
   return (
@@ -21,23 +27,38 @@ const RecipesPage = () => {
       <PageHeader
         eyebrow="COCINA CON LO QUE TIENES"
         title="Recetas para ti"
-        subtitle="Ideas inteligentes basadas en tu inventario."
+        subtitle="Ideas basadas en tu inventario."
         action={
-          <Link
-            href="/user/recipes/new"
-            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold"
-          >
-                  <PendingIntegrationNotice message="Recetas de ejemplo. La integración con /api/recipes y la recomendación según tu inventario están en el plan para la entrega final." />
-            + Crear mi receta
-          </Link>
+          <div className="flex gap-2">
+            <Link
+              href="/user/recipes/status"
+              className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold"
+            >
+              Mis recetas
+            </Link>
+            <Link
+              href="/user/recipes/new"
+              className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold"
+            >
+              + Crear mi receta
+            </Link>
+          </div>
         }
       />
-      {featured && <FeaturedRecipe recipe={featured} />}
-      <div className="grid gap-4 md:grid-cols-3">
-        {approved.map((recipe) => (
-          <RecipeCard key={recipe.id} recipe={recipe} />
-        ))}
-      </div>
+      {approved.length === 0 ? (
+        <p className="rounded-2xl bg-brand-soft p-6 text-sm">
+          Todavía no hay recetas aprobadas. Crea la primera y un administrador la revisará.
+        </p>
+      ) : (
+        <>
+          {featured && <FeaturedRecipe recipe={featured} />}
+          <div className="grid gap-4 md:grid-cols-3">
+            {approved.map((recipe) => (
+              <RecipeCard key={recipe.id} recipe={recipe} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 };

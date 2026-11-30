@@ -22,6 +22,6 @@ export const RecipeQueueItem = ({ recipe, selected, onSelect }: RecipeQueueItemP
       <p className="text-sm font-semibold">{recipe.title}</p>
       <p className="text-xs text-neutral-600">por {recipe.author}</p>
     </div>
-    <span className="rounded-full bg-rose-soft px-2 py-0.5 text-xs font-semibold">{recipe.difficulty}</span>
+        <span className="rounded-full bg-rose-soft px-2 py-0.5 text-xs font-semibold">{recipe.minutes} min</span>
   </button>
 );
