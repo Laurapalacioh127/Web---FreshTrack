@@ -1,4 +1,4 @@
-import type { Donation, InventoryItem, Product, User } from '@/types';
+import type { Donation, InventoryItem, Product, Recipe, User } from '@/types';
 
 type InventoryApiItem = {
   id: number;
@@ -103,3 +103,42 @@ export function toProduct(product: CatalogApiItem): Product {
     substitutes: [],
   };
 }
+
+type RecipeApi = {
+  id: number;
+  title: string;
+  prepTimeMins: number;
+  steps: string | null;
+  adminFeedback: string | null;
+  moderationStatus: 'pending' | 'approved' | 'rejected';
+  author?: { fullName: string };
+  ingredients: { masterProduct: { productName: string } }[];
+};
+
+// ownedNames: nombres de los productos que la persona tiene en su inventario
+export function toRecipe(recipe: RecipeApi, ownedNames: string[] = []): Recipe {
+  const ingredients = recipe.ingredients.map((ingredient) => ingredient.masterProduct.productName);
+  const owned = new Set(ownedNames.map((name) => name.toLowerCase()));
+  return {
+    id: String(recipe.id),
+    title: recipe.title,
+    author: recipe.author?.fullName ?? 'FreshTrack',
+    minutes: recipe.prepTimeMins,
+    ingredientsAvailable: ingredients.filter((name) => owned.has(name.toLowerCase())).length,
+    ingredientsTotal: ingredients.length,
+    status: recipe.moderationStatus,
+    feedback: recipe.adminFeedback,
+    ingredients,
+    steps: (recipe.steps ?? '')
+      .split('\n')
+      .map((line) => line.replace(/^\s*\d+[.)-]?\s*/, '').trim())
+      .filter(Boolean),
+  };
+}
+
+//RecipeApi: la forma en que el backend manda una receta (con camelCase igual que la entidad)
+//toRecipe: convierte lo que manda el backend a lo que usan las pantallas (el tipo Recipe)
+//ownedNames: nombres de lo que tienes en inventario. Sirve para contar "4 de 6 ingredientes disponibles"
+//author?.fullName ?? 'FreshTrack': el admin recibe la autora; el usuario no la necesita
+//steps: el backend guarda los pasos como un texto. Aquí se parte por líneas,
+//se quita el "1." del inicio de cada una y se descartan las líneas vacías

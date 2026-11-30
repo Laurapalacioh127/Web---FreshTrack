@@ -9,7 +9,6 @@ import { SidebarLink } from '@/components/SidebarLink/SidebarLink';
 const links = [
   { href: '/user', label: 'Inicio', exact: true },
   { href: '/user/inventory', label: 'Inventario' },
-  { href: '/user/scan', label: 'Escanear' },
   { href: '/user/recipes', label: 'Recetas' },
   { href: '/user/profile', label: 'Perfil' },
     { href: '/user/donate', label: 'Donar', exact: true },

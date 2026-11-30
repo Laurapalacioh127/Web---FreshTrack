@@ -7,8 +7,7 @@ import { getFoodEmoji } from '@/utils/foodEmoji';
 
 export const RecipeCard = ({ recipe }: { recipe: Recipe }) => {
   const [open, setOpen] = useState(false);
-  const percent = Math.round((recipe.ingredientsAvailable / recipe.ingredientsTotal) * 100);
-
+    const percent = Math.round((recipe.ingredientsAvailable / Math.max(recipe.ingredientsTotal, 1)) * 100);
   return (
     <article className="group flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-soft transition hover:-translate-y-1 hover:shadow-pop">
       <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-sun text-6xl">
@@ -20,8 +19,8 @@ export const RecipeCard = ({ recipe }: { recipe: Recipe }) => {
         />
       </div>
       <div className="flex flex-col gap-3 px-1 pb-1">
-        <p className="text-xs font-semibold text-neutral-500">
-          {recipe.minutes} min · {recipe.servings} personas · {recipe.difficulty}
+                <p className="text-xs font-semibold text-neutral-500">
+          {recipe.minutes} min · por {recipe.author}
         </p>
         <h3 className="text-xl leading-tight">{recipe.title}</h3>
         <div>

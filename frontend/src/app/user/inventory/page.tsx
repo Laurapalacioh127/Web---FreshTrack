@@ -27,8 +27,8 @@ const InventoryPage = () => {
         title="Mi inventario"
         subtitle={`${items.length} alimentos registrados`}
         action={
-          <Link
-            href="/user/scan"
+                   <Link
+            href="/user/inventory/new"
             className="rounded-full bg-brand shadow-glow-brand transition hover:-translate-y-0.5 px-5 py-2.5 text-sm font-semibold text-white"
           >
             + Agregar alimento
