@@ -13,9 +13,11 @@
 
 - **Forma de verificación:** Se realizaron compilaciones mediante `npm run build` y pruebas automatizadas con Jest, obteniendo **18 pruebas aprobadas distribuidas en 5 suites**, sin fallos en la última ejecución. Se verificaron las reglas de negocio, validaciones, operaciones de servicios y respuestas HTTP mediante pruebas con mocks. Adicionalmente, se revisó la integración de los cambios mediante Git y GitHub.
 
+---
 
+# Registro de uso de IA — Laura Palacio Herrera
 
-# Registro de uso de IA — Laura Palacios
+## Entrega D2 (backend)
 
 - **Integrante:** Laura Palacio Herrera.
 - **Herramienta:** Claude (Anthropic).
@@ -30,6 +32,27 @@
 - **Cambios realizados por el equipo:** Laura adaptó las sugerencias a la arquitectura del proyecto, definió y corrigió el modelo de datos, ajustó imports y configuraciones, modificó el nombre del proyecto Docker Compose, integró la autenticación al inventario, actualizó las pruebas, resolvió conflictos de integración y revisó la documentación y los archivos compartidos.
 
 - **Forma de verificación:** Compilación con `npm run build`, ejecución de `npm test` con **13 suites y 109 pruebas aprobadas**, comprobación de Docker Compose, verificación de siete tablas y relaciones en DBeaver, revisión de datos en PostgreSQL, pruebas exitosas y de error mediante Postman y comprobación de los cambios en GitHub.
+
+## Entrega final (DF): integración, recetas, catálogo y despliegue
+
+- **Integrante:** Laura Palacio Herrera.
+- **Herramienta:** Claude (Anthropic).
+- **Tarea:** Completar la entrega final de FreshTrack: conectar las recetas de punta a punta, permitir que el administrador agregue productos al catálogo maestro, retirar la función de escaneo con IA, desplegar el frontend y actualizar la documentación.
+
+- **Propósito:** Utilizar IA como apoyo para revisar el estado del repositorio, identificar lo que faltaba por integrar entre el frontend y el backend, y recibir el código paso a paso con explicaciones para entender cada parte antes de incorporarlo.
+
+- **Descripción de la consulta o prompt:** Se solicitó revisar el repositorio y completar lo pendiente de la entrega final. En particular: (1) que las recetas funcionaran de punta a punta, con la revisión del administrador y sus sugerencias; (2) eliminar el escáner con IA y dejar el registro de alimentos solo de forma manual, porque la rúbrica no lo exige; (3) permitir que el administrador agregue productos al catálogo maestro; (4) orientación para el despliegue del frontend en Vercel conectado al backend en Render y a la base de datos en Neon; y (5) actualizar el README, este registro y la documentación de autenticación.
+
+- **Resultado utilizado:**
+  - **Backend:** columnas `steps` y `admin_feedback` en la entidad de recetas; DTOs actualizados; endpoints `GET /recipes/pending` (solo administrador) y `GET /recipes/mine`; sugerencias del administrador al aprobar o rechazar; y `POST /catalog` (solo administrador) con control de productos duplicados.
+  - **Frontend:** acciones de servidor para crear recetas, moderarlas y crear productos del catálogo; providers y layouts que cargan datos reales; pantallas de creación de receta, «Mis recetas» con estado y sugerencias, moderación del administrador y modal de nuevo producto; y eliminación de los datos de ejemplo y del escáner.
+  - **Documentación:** README, `AUTH.md` y este registro, ahora ubicados en la carpeta general del repositorio.
+
+- **Cambios realizados por el equipo:** Laura copió e integró el código por archivos, lo adaptó a la estructura del proyecto y corrigió los errores que aparecieron en su editor (por ejemplo, referencias a campos eliminados en el componente `RecipeCard`). Ejecutó las migraciones manuales en Neon (las columnas nuevas, porque `synchronize` está desactivado), gestionó la rama, el Pull Request y la integración a `main` con merge commit, y realizó el despliegue en Render y Vercel.
+
+- **Forma de verificación:** Compilación de ambos proyectos con `npm run build` (backend y frontend), revisión de que no quedaran referencias al escáner ni a datos de ejemplo mediante búsquedas en el código, comprobación del despliegue del backend en Render y pruebas funcionales en la aplicación desplegada (crear receta, revisarla como administrador con sugerencias, agregar un producto al catálogo y aceptar o rechazar una donación), contrastadas con los cambios en la base de datos de Neon.
+
+---
 
 ## Registro de uso de IA — Francisco Madrid
 
