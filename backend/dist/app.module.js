@@ -16,6 +16,7 @@ const app_service_1 = require("./app.service");
 const inventory_module_1 = require("./inventory/inventory.module");
 const recipes_module_1 = require("./recipes/recipes.module");
 const donations_module_1 = require("./donations/donations.module");
+const catalog_module_1 = require("./catalog/catalog.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -36,13 +37,15 @@ exports.AppModule = AppModule = __decorate([
                     password: configService.get('DB_PASSWORD') ?? 'postgres',
                     database: configService.get('DB_DATABASE') ?? 'freshtrack',
                     autoLoadEntities: true,
-                    synchronize: true,
+                    synchronize: false,
+                    ssl: configService.get('NODE_ENV') === 'production',
                 }),
             }),
             auth_module_1.AuthModule,
             inventory_module_1.InventoryModule,
             recipes_module_1.RecipesModule,
             donations_module_1.DonationsModule,
+            catalog_module_1.CatalogModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
